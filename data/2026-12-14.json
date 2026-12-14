@@ -1,0 +1,849 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T06:17:23.287Z",
+  "stats": {
+    "totalFeeds": 92,
+    "successFeeds": 82,
+    "totalArticles": 2520,
+    "filteredArticles": 7,
+    "hours": 24,
+    "lang": "zh"
+  },
+  "highlights": "",
+  "articles": [
+    {
+      "slug": "01e948f56401a282",
+      "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "titleZh": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "link": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+      "sourceName": "simonwillison.net",
+      "sourceUrl": "https://simonwillison.net",
+      "pubDate": "2026-12-13T23:45:15.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "Simon Willison",
+        "siteName": "Simon Willison’s Weblog",
+        "partial": true,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This is a link post by Simon Willison, posted on 13th December 2026."
+          },
+          {
+            "type": "p",
+            "text": "Part of series Datasette Advent 2026"
+          },
+          {
+            "type": "li",
+            "text": "sqlite-utils migrations, for repeatably applying schema changes to a SQLite database (Advent Day 10) - Dec. 10, 2026, 11:29 p.m."
+          },
+          {
+            "type": "li",
+            "text": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) - Dec. 11, 2026, 11:52 p.m."
+          },
+          {
+            "type": "li",
+            "text": "Sign in with Bluesky for Datasette, plus an introduction to Datasette permissions (Advent Day 12) - Dec. 12, 2026, 11:54 p.m."
+          },
+          {
+            "type": "li",
+            "text": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) - Dec. 13, 2026, 11:45 p.m."
+          },
+          {
+            "type": "p",
+            "text": "youtube\n            79\n        \n    \n        \n            shot-scraper\n            73\n        \n    \n        \n            coding-agents\n            275"
+          },
+          {
+            "type": "h3",
+            "text": "Monthly briefing"
+          },
+          {
+            "type": "p",
+            "text": "Sponsor me for $10/month and get a curated email digest of the month's most important LLM developments."
+          },
+          {
+            "type": "p",
+            "text": "Pay me to send you less!"
+          }
+        ],
+        "translations": []
+      }
+    },
+    {
+      "slug": "ae819e39d3f5f3a2",
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "titleZh": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "link": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "sourceName": "simonwillison.net",
+      "sourceUrl": "https://simonwillison.net",
+      "pubDate": "2026-12-13T22:16:51.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "Simon Willison",
+        "siteName": "Simon Willison’s Weblog",
+        "partial": false,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "13th December 2026"
+          },
+          {
+            "type": "p",
+            "text": "It’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling."
+          },
+          {
+            "type": "p",
+            "text": "I’ll share some of my own experiments and dig into how it achieved these results."
+          },
+          {
+            "type": "h3",
+            "text": "2D animated AI mega-slop"
+          },
+          {
+            "type": "p",
+            "text": "Matthew Berman shared his result for the prompt “Make the most AI-slop video you possibly can”. I couldn’t resist trying that exact prompt myself."
+          },
+          {
+            "type": "p",
+            "text": "I ran it using the ChatGPT iOS app, in a fresh “Work” session using GPT-6.3 Astra Ultra. Here’s the resulting abomination:"
+          },
+          {
+            "type": "p",
+            "text": "Astra evidently has a masterful understanding of the slop aesthetic. From the reasoning trace:"
+          },
+          {
+            "type": "quote",
+            "text": "The kitten got zero likes on his birthday and cried hard enough to flood Dubai. I’ve got the opening shots, and I’m bringing in a pelican on a bicycle for the rescue."
+          },
+          {
+            "type": "p",
+            "text": "OpenAI retired their video generation model, Sora, earlier this year. So how did Astra create this animated video?"
+          },
+          {
+            "type": "p",
+            "text": "Unsurprisingly, the answer is code, combined with their static image generation model."
+          },
+          {
+            "type": "p",
+            "text": "Astra started out by using the image_gen tool to create several reference images. Annoyingly, that tool doesn’t expose the exact version of the underlying image model, but I expect it’s ChatGPT Images 2.6, which was released on November 4th."
+          },
+          {
+            "type": "p",
+            "text": "Here’s one of those reference images:"
+          },
+          {
+            "type": "p",
+            "text": "I extracted the prompts it sent to the image generator into this markdown file. Some highlights:"
+          },
+          {
+            "type": "quote",
+            "text": "Almost offensively sentimental hyper-real CGI, detailed, over-saturated orange and teal, blown-out golden rim lights, huge round wet glassy innocent eyes with multiple specular highlights. Pure kitsch, unreal engine maximalism, award winning viral social media slop. [...]\nRescuer is an anthropomorphic white pelican with a long orange gular pouch and beak on a professional bodybuilder’s spectacularly jacked physique with white feathers, wearing a bright red tank top and gold chain. Comically muscular, extremely heroic."
+          },
+          {
+            "type": "p",
+            "text": "Why a pelican on a bicycle? For a moment I thought it might have learned about my benchmark from the model weights, but it turned out the ChatGPT memory feature had injected notes about pelicans on bicycles (and an alarmingly long list of other pieces of personal context) invisibly into the conversation without me asking it to. I continue to dislike this feature."
+          },
+          {
+            "type": "p",
+            "text": "When I asked why it had picked a pelican, it said:"
+          },
+          {
+            "type": "quote",
+            "text": "It was a deliberate Easter egg for you. I know from previous conversations that a pelican riding a bicycle is your signature AI image-generation benchmark.\nMaking him a ridiculously muscular single father of 47 who cycles across a flooded Dubai seemed like the natural evolution of that benchmark."
+          },
+          {
+            "type": "p",
+            "text": "Astra has a dry sense of humor which I am rather enjoying."
+          },
+          {
+            "type": "h3",
+            "text": "But let’s talk about the code"
+          },
+          {
+            "type": "p",
+            "text": "In Astra’s own words:"
+          },
+          {
+            "type": "quote",
+            "text": "I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video."
+          },
+          {
+            "type": "p",
+            "text": "Astra is the first model I’ve used which seems keen to use C++!"
+          },
+          {
+            "type": "p",
+            "text": "I had it provide me a zip file with all of the build scripts, which I’ve pushed to this GitHub repository.  It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript."
+          },
+          {
+            "type": "p",
+            "text": "There are some neat tricks in there."
+          },
+          {
+            "type": "p",
+            "text": "The video is crafted from six generated images (0, 1, 2, 3, 4, 5), each of which is a triptych (the model’s own term) of three panels, as seen above."
+          },
+          {
+            "type": "p",
+            "text": "The C++ code then animates them. tears.h is a fluid simulation engine for the tears (there are a lot of tears in this video). money.h generates rotating coins and fluttering bank notes entirely in code. cycling.h extracts and then deforms the leg parts of a pelican image to make it appear like it’s cycling."
+          },
+          {
+            "type": "p",
+            "text": "When I asked how it worked, Astra built me this explainer video showing how each of the animated scenes is constructed:"
+          },
+          {
+            "type": "p",
+            "text": "The audio narration was created using CMU’s Flite speech synthesis engine, driven by Python ctypes in speech.py."
+          },
+          {
+            "type": "p",
+            "text": "The musical score is composed using Python, with FluidSynth (again via ctypes) and the TimGM6mb.sf2  sound font providing the instruments."
+          },
+          {
+            "type": "p",
+            "text": "The captions are rendered by this type.js Node script, using OpenSans-ExtraBold.ttf and NotoColorEmoji.ttf. Here’s the list of captions:"
+          },
+          {
+            "type": "code",
+            "text": "const captions=[\n [0,0,925,'THIS KITTEN','🥺'],[0,2,1010,'GOT 0 LIKES','💔','red'],[0,5,1005,'ON HIS BIRTHDAY','😭'],\n [1,0,915,'HE CRIED','😭','blue'],[1,2,919,'SO HARD...','😭'],\n [2,0,928,'HIS TEARS','💦','blue'],[2,2,929,'FLOODED',null],[2,3,932,'DUBAI','😱','red'],\n [3,0,982,'THE RICH','💸','green'],[3,2,982,'ESCAPED',null],[3,3,982,'ON PRIVATE',null],[3,5,982,'BANANAS','🍌'],\n [4,0,853,'BUT THIS',null],[4,2,855,'PELICAN','😳'],[4,3,941,'A SINGLE DAD',null],[4,6,932,'OF 47','🤯'],\n [5,0,939,'PEDALED',null],[5,1,956,'6,000 MILES','🔥','green',[1,3]],[5,4,937,'THROUGH THE TEARS','💦','blue'],\n [6,0,973,'JUST TO',null],[6,2,974,'GIVE HIM...',null],[7,0,99,'ONE LIKE','❤️'],\n [8,0,922,'20 YEARS LATER',null],[9,0,886,'THAT KITTEN',null],[9,2,900,'BECAME...','👑'],\n [10,0,1081,'THE CEO','💰','green'],[10,4,1081,'OF WATER','💧','blue'],\n [11,0,913,'EVERY TIME',null],[11,2,913,'YOU SCROLL','📱'],[12,0,945,'HE FIRES','🔥','red'],[12,2,949,'A DOLPHIN','💔'],\n [13,0,840,'TYPE “AMEN”','🙏','green'],[13,2,880,'TO SAVE GARY','😭']\n];"
+          },
+          {
+            "type": "p",
+            "text": "There are a lot of component parts to all of this!"
+          },
+          {
+            "type": "p",
+            "text": "I used “Ultra” mode for the video, and most of my experiments so far with GPT-6.3 Astra—both in ChatGPT Work and in Codex—have used Ultra mode. I’m on the $200/month OpenAI plan and I am finding that the 3x usage allowance for 6.3 compared to 6.2 means defaulting to Ultra is still staying well within my credit budget."
+          },
+          {
+            "type": "h3",
+            "text": "Game projects come with a clear aesthetic"
+          },
+          {
+            "type": "p",
+            "text": "I decided to let it loose on my Battle Drones RTS project, which was mainly assembled by Claude Opus 5.5. I fired up Codex and said:"
+          },
+          {
+            "type": "quote",
+            "text": "In ~/dev/battledrones start your own worktree branch and be ambitious and wildly creative in improving this game - make it much more fun and give the graphics a significant upgrade too"
+          },
+          {
+            "type": "p",
+            "text": "I haven’t merged the branch into main yet, but you can see what it came up with on the PR or  via this Cloudflare Pages preview."
+          },
+          {
+            "type": "p",
+            "text": "It’s definitely got more of a sense of “fun” now—it added a weird Afterglow “arcade mode” where you control an individual Goliath, and applied a number of different graphical upgrades—my favorite is the new tire tracks left by the tanks."
+          },
+          {
+            "type": "p",
+            "text": "It also redesigned the launch screen to look like this:"
+          },
+          {
+            "type": "p",
+            "text": "Then David Cramer shared this image of his game project, also by Astra, saying “I’ve seen a half dozen that look like this today”:"
+          },
+          {
+            "type": "p",
+            "text": "It turns out Astra has a very obvious preferred aesthetic for game projects, which really stands out once you’ve seen a few examples."
+          },
+          {
+            "type": "h3",
+            "text": "Does it Blend?"
+          },
+          {
+            "type": "p",
+            "text": "I love trying these models with Blender, so I fired up a fresh Codex session and prompted:"
+          },
+          {
+            "type": "quote",
+            "text": "You have Blender on this machine. Use it to create a short extremely realistic 3D video of a kakapo parrot - research online for reference images first"
+          },
+          {
+            "type": "p",
+            "text": "I was impressed by the initial frame—really great feathers!—but when I clicked “play”, the face started moving in a way that didn’t seem to connect with the body."
+          },
+          {
+            "type": "p",
+            "text": "I opened up the Blender file it had created (130MB! presumably because of all those feathers) and found that it had only bothered with the areas of the bird that would be in the shot:"
+          },
+          {
+            "type": "p",
+            "text": "I expect I could get a better result if I encouraged Astra to find some videos of Kākāpō and use its video analysis abilities for extra inspiration."
+          },
+          {
+            "type": "h3",
+            "text": "And some stuff other people have built"
+          },
+          {
+            "type": "p",
+            "text": "Twitter is flooded with impressive GPT-6.3 Astra 3D projects right now. Here are a few that caught my eye, imported (by Astra driving a browser in Codex) from my Twitter bookmarks:"
+          },
+          {
+            "type": "p",
+            "text": "A 184-acre garden with 38,219 trees in Three.js"
+          },
+          {
+            "type": "p",
+            "text": "Victor E. Nunez (@victornunez) · December 13, 2026"
+          },
+          {
+            "type": "p",
+            "text": "San Francisco’s Sutro Baths recreated in Blender"
+          },
+          {
+            "type": "p",
+            "text": "Sharif Shameem (@sharifshameem) · December 11, 2026"
+          },
+          {
+            "type": "p",
+            "text": "An abandoned swimming pool you can explore in your browser"
+          },
+          {
+            "type": "p",
+            "text": "Thomas Ricouard (@Dimillian) · December 12, 2026"
+          },
+          {
+            "type": "p",
+            "text": "An infinite city of neo-Gothic towers in a stormy ocean"
+          },
+          {
+            "type": "p",
+            "text": "Ethan Mollick (@emollick) · December 11, 2026"
+          },
+          {
+            "type": "p",
+            "text": "A time-lapse of the Sagrada Família’s 144-year construction"
+          },
+          {
+            "type": "p",
+            "text": "krish (@krishnerkar) · December 12, 2026"
+          },
+          {
+            "type": "p",
+            "text": "From five bouncing balls to a 3D neon maze"
+          },
+          {
+            "type": "p",
+            "text": "Riley Goodside (@goodside) · December 12, 2026"
+          },
+          {
+            "type": "p",
+            "text": "A voice-controlled version of Daft Punk’s “Around the World”"
+          },
+          {
+            "type": "p",
+            "text": "Matt Webb (@genmon) · December 13, 2026"
+          },
+          {
+            "type": "p",
+            "text": "A cat knocking a glass of water off a table"
+          },
+          {
+            "type": "p",
+            "text": "Gabriel Chua (@gabrielchua) · December 11, 2026"
+          }
+        ],
+        "translations": [
+          "13th December 2026",
+          "It’s only been generally available for about 48 hours, but it’s quickly becoming apparent that one of the most impressive capabilities of OpenAI’s new GPT-6.3 Astra is its talent for 2D and 3D animation and modeling.",
+          "I’ll share some of my own experiments and dig into how it achieved these results.",
+          "2D animated AI mega-slop",
+          "Matthew Berman shared his result for the prompt “Make the most AI-slop video you possibly can”. I couldn’t resist trying that exact prompt myself.",
+          "I ran it using the ChatGPT iOS app, in a fresh “Work” session using GPT-6.3 Astra Ultra. Here’s the resulting abomination:",
+          "Astra evidently has a masterful understanding of the slop aesthetic. From the reasoning trace:",
+          "The kitten got zero likes on his birthday and cried hard enough to flood Dubai. I’ve got the opening shots, and I’m bringing in a pelican on a bicycle for the rescue.",
+          "OpenAI retired their video generation model, Sora, earlier this year. So how did Astra create this animated video?",
+          "Unsurprisingly, the answer is code, combined with their static image generation model.",
+          "Astra started out by using the image_gen tool to create several reference images. Annoyingly, that tool doesn’t expose the exact version of the underlying image model, but I expect it’s ChatGPT Images 2.6, which was released on November 4th.",
+          "Here’s one of those reference images:",
+          "I extracted the prompts it sent to the image generator into this markdown file. Some highlights:",
+          "Almost offensively sentimental hyper-real CGI, detailed, over-saturated orange and teal, blown-out golden rim lights, huge round wet glassy innocent eyes with multiple specular highlights. Pure kitsch, unreal engine maximalism, award winning viral social media slop. [...]\nRescuer is an anthropomorphic white pelican with a long orange gular pouch and beak on a professional bodybuilder’s spectacularly jacked physique with white feathers, wearing a bright red tank top and gold chain. Comically muscular, extremely heroic.",
+          "Why a pelican on a bicycle? For a moment I thought it might have learned about my benchmark from the model weights, but it turned out the ChatGPT memory feature had injected notes about pelicans on bicycles (and an alarmingly long list of other pieces of personal context) invisibly into the conversation without me asking it to. I continue to dislike this feature.",
+          "When I asked why it had picked a pelican, it said:",
+          "It was a deliberate Easter egg for you. I know from previous conversations that a pelican riding a bicycle is your signature AI image-generation benchmark.\nMaking him a ridiculously muscular single father of 47 who cycles across a flooded Dubai seemed like the natural evolution of that benchmark.",
+          "Astra has a dry sense of humor which I am rather enjoying.",
+          "But let’s talk about the code",
+          "In Astra’s own words:",
+          "I generated six images, then wrote a custom animation engine in C++ specifically for this 30-second video.",
+          "Astra is the first model I’ve used which seems keen to use C++!",
+          "I had it provide me a zip file with all of the build scripts, which I’ve pushed to this GitHub repository.  It used 1,635 lines of C++, 660 of Python, and 158 of JavaScript.",
+          "There are some neat tricks in there.",
+          "The video is crafted from six generated images (0, 1, 2, 3, 4, 5), each of which is a triptych (the model’s own term) of three panels, as seen above.",
+          "The C++ code then animates them. tears.h is a fluid simulation engine for the tears (there are a lot of tears in this video). money.h generates rotating coins and fluttering bank notes entirely in code. cycling.h extracts and then deforms the leg parts of a pelican image to make it appear like it’s cycling.",
+          "When I asked how it worked, Astra built me this explainer video showing how each of the animated scenes is constructed:",
+          "The audio narration was created using CMU’s Flite speech synthesis engine, driven by Python ctypes in speech.py.",
+          "The musical score is composed using Python, with FluidSynth (again via ctypes) and the TimGM6mb.sf2  sound font providing the instruments.",
+          "The captions are rendered by this type.js Node script, using OpenSans-ExtraBold.ttf and NotoColorEmoji.ttf. Here’s the list of captions:",
+          "const captions=[\n [0,0,925,'THIS KITTEN','🥺'],[0,2,1010,'GOT 0 LIKES','💔','red'],[0,5,1005,'ON HIS BIRTHDAY','😭'],\n [1,0,915,'HE CRIED','😭','blue'],[1,2,919,'SO HARD...','😭'],\n [2,0,928,'HIS TEARS','💦','blue'],[2,2,929,'FLOODED',null],[2,3,932,'DUBAI','😱','red'],\n [3,0,982,'THE RICH','💸','green'],[3,2,982,'ESCAPED',null],[3,3,982,'ON PRIVATE',null],[3,5,982,'BANANAS','🍌'],\n [4,0,853,'BUT THIS',null],[4,2,855,'PELICAN','😳'],[4,3,941,'A SINGLE DAD',null],[4,6,932,'OF 47','🤯'],\n [5,0,939,'PEDALED',null],[5,1,956,'6,000 MILES','🔥','green',[1,3]],[5,4,937,'THROUGH THE TEARS','💦','blue'],\n [6,0,973,'JUST TO',null],[6,2,974,'GIVE HIM...',null],[7,0,99,'ONE LIKE','❤️'],\n [8,0,922,'20 YEARS LATER',null],[9,0,886,'THAT KITTEN',null],[9,2,900,'BECAME...','👑'],\n [10,0,1081,'THE CEO','💰','green'],[10,4,1081,'OF WATER','💧','blue'],\n [11,0,913,'EVERY TIME',null],[11,2,913,'YOU SCROLL','📱'],[12,0,945,'HE FIRES','🔥','red'],[12,2,949,'A DOLPHIN','💔'],\n [13,0,840,'TYPE “AMEN”','🙏','green'],[13,2,880,'TO SAVE GARY','😭']\n];",
+          "There are a lot of component parts to all of this!",
+          "I used “Ultra” mode for the video, and most of my experiments so far with GPT-6.3 Astra—both in ChatGPT Work and in Codex—have used Ultra mode. I’m on the $200/month OpenAI plan and I am finding that the 3x usage allowance for 6.3 compared to 6.2 means defaulting to Ultra is still staying well within my credit budget.",
+          "Game projects come with a clear aesthetic",
+          "I decided to let it loose on my Battle Drones RTS project, which was mainly assembled by Claude Opus 5.5. I fired up Codex and said:",
+          "In ~/dev/battledrones start your own worktree branch and be ambitious and wildly creative in improving this game - make it much more fun and give the graphics a significant upgrade too",
+          "I haven’t merged the branch into main yet, but you can see what it came up with on the PR or  via this Cloudflare Pages preview.",
+          "It’s definitely got more of a sense of “fun” now—it added a weird Afterglow “arcade mode” where you control an individual Goliath, and applied a number of different graphical upgrades—my favorite is the new tire tracks left by the tanks.",
+          "It also redesigned the launch screen to look like this:",
+          "Then David Cramer shared this image of his game project, also by Astra, saying “I’ve seen a half dozen that look like this today”:",
+          "It turns out Astra has a very obvious preferred aesthetic for game projects, which really stands out once you’ve seen a few examples.",
+          "Does it Blend?",
+          "I love trying these models with Blender, so I fired up a fresh Codex session and prompted:",
+          "You have Blender on this machine. Use it to create a short extremely realistic 3D video of a kakapo parrot - research online for reference images first",
+          "I was impressed by the initial frame—really great feathers!—but when I clicked “play”, the face started moving in a way that didn’t seem to connect with the body.",
+          "I opened up the Blender file it had created (130MB! presumably because of all those feathers) and found that it had only bothered with the areas of the bird that would be in the shot:",
+          "I expect I could get a better result if I encouraged Astra to find some videos of Kākāpō and use its video analysis abilities for extra inspiration.",
+          "And some stuff other people have built",
+          "Twitter is flooded with impressive GPT-6.3 Astra 3D projects right now. Here are a few that caught my eye, imported (by Astra driving a browser in Codex) from my Twitter bookmarks:",
+          "A 184-acre garden with 38,219 trees in Three.js",
+          "Victor E. Nunez (@victornunez) · December 13, 2026",
+          "San Francisco’s Sutro Baths recreated in Blender",
+          "Sharif Shameem (@sharifshameem) · December 11, 2026",
+          "An abandoned swimming pool you can explore in your browser",
+          "Thomas Ricouard (@Dimillian) · December 12, 2026",
+          "An infinite city of neo-Gothic towers in a stormy ocean",
+          "Ethan Mollick (@emollick) · December 11, 2026",
+          "A time-lapse of the Sagrada Família’s 144-year construction",
+          "krish (@krishnerkar) · December 12, 2026",
+          "From five bouncing balls to a 3D neon maze",
+          "Riley Goodside (@goodside) · December 12, 2026",
+          "A voice-controlled version of Daft Punk’s “Around the World”",
+          "Matt Webb (@genmon) · December 13, 2026",
+          "A cat knocking a glass of water off a table",
+          "Gabriel Chua (@gabrielchua) · December 11, 2026"
+        ]
+      }
+    },
+    {
+      "slug": "ace75653ce0eee68",
+      "title": "RSS to LinkedIn",
+      "titleZh": "RSS to LinkedIn",
+      "link": "https://shkspr.mobi/blog/2026/12/rss-to-linkedin/",
+      "sourceName": "shkspr.mobi",
+      "sourceUrl": "https://shkspr.mobi",
+      "pubDate": "2026-12-13T12:34:17.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "RSS to LinkedIn",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "Terence Eden",
+        "siteName": "Terence Eden’s Blog",
+        "partial": false,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "As a world renowned expert, and winner of the most-handsome B2B sales lead (South West England division), I'm always dropping my highly engaging thought-nuggets on LinkedIn so that lesser leaders can learn from my almost-divine wisdom."
+          },
+          {
+            "type": "p",
+            "text": "The IndieWeb has the concept of POSSE - Publish on your Own Site, Syndicate Elsewhere - which is a fancy term for shoving your blog's links on any platform which'll have 'em."
+          },
+          {
+            "type": "p",
+            "text": "My blog automatically posts to Mastodon, BlueSky, Quibi, MySpace, Threads, and now LinkedIn. Here's how you can do the same. These are light notes to help me remember what I did - you may need to fill in the gaps yourself. No support is provided."
+          },
+          {
+            "type": "h2",
+            "text": "Developer Account"
+          },
+          {
+            "type": "p",
+            "text": "You need to create a new LinkedIn app. You'll only be using this for yourself, so you can be a lax as you like with the privacy policy, logo, etc."
+          },
+          {
+            "type": "p",
+            "text": "The only OAuth2 scope you need is w_member_social \"Create, modify, and delete posts, comments, and reactions on your behalf\"."
+          },
+          {
+            "type": "h2",
+            "text": "Auth Token"
+          },
+          {
+            "type": "p",
+            "text": "You then need to generate a Bearer Token - go to https://www.linkedin.com/developers/tools/oauth/token-generator and OAuth your account."
+          },
+          {
+            "type": "p",
+            "text": "This will only be valid for 5,184,000 seconds (2 months). So set a calendar reminder to update this every ~50 days. I found that renewing a token works more reliably in a private window."
+          },
+          {
+            "type": "h2",
+            "text": "Run some Python"
+          },
+          {
+            "type": "p",
+            "text": "I've cobbled together this script from random snippets I've found online. I consider it too trivial to bother formally licencing, but feel free to treat it as AGPLv3 if that makes you happy."
+          },
+          {
+            "type": "p",
+            "text": "I use cron to run this once per day, using uv. It reads the RSS feed, finds new items, posts a snippet to LinkedIn (including a link), and then saves the GUID of the latest post so it doesn't get shared multiple times."
+          },
+          {
+            "type": "code",
+            "text": "# /// script\n# dependencies = [\n#   \"requests\",\n#   \"feedparser\",\n#   \"beautifulsoup4\",\n#   \"python-dotenv\"\n# ]\n# ///\n\nimport os\nimport requests\nimport feedparser\nfrom datetime import datetime, timedelta, timezone\nfrom bs4 import BeautifulSoup\nfrom dotenv import load_dotenv\nfrom pathlib import Path\nimport json\n\n# Full path to the script\ncurrent_script = Path(__file__).resolve()\n\n# The directory containing the script\ncurrent_dir = current_script.parent\n\nload_dotenv()\n\nFEED_URL  = \"https://example.com/feed/\"\nSEEN_FILE = f\"{current_dir}/seen_guids.txt\"\nBEARER  = os.getenv(\"BEARER\")\nURN     = os.getenv(\"URN\")\n\ndef check_feed():\n\t# Load seen GUIDs\n\tseen = set()\n\tif os.path.exists(SEEN_FILE):\n\t\twith open(SEEN_FILE, \"r\") as f:\n\t\t\tseen = {line.strip() for line in f}\n\n\t# Fetch feed\n\ttry:\n\t\tresp = requests.get(FEED_URL, timeout=30)\n\t\tfeed = feedparser.parse(resp.content)\n\texcept:\n\t\t#print(\"feed failure\")\n\t\treturn # Exit is feed fails\n\n\t# Only use posts less than two hours old.\n\tlimit = datetime.now(timezone.utc) - timedelta(hours=2)\n\n\tfor entry in feed.entries:\n\t\tguid = entry.get(\"id\", entry.get(\"link\"))\n\t\tif not guid or \"published_parsed\" not in entry:\n\t\t\t#print(\"not guid\")\n\t\t\tcontinue\n\n\t\tpub_date = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc)\n\n\t\tif guid not in seen and pub_date > limit:\n\t\t\t# Strip HTML and prepare content\n\t\t\ttext  = BeautifulSoup(entry.get(\"summary\", \"\"), \"html.parser\").get_text(separator=\" \", strip=True)\n\t\t\ttitle = BeautifulSoup(entry.get(\"title\",   \"\"), \"html.parser\").get_text(separator=\" \", strip=True)\n\t\t\tlink  = entry.get(\"link\", \"\")\n\t\t\t#print( \"sending \" + text)\n\t\t\t# POST\n\t\t\ttry:\n\t\t\t\turl = \"https://api.linkedin.com/v2/ugcPosts\"\n\n\t\t\t\theaders = {\n\t\t\t\t\t\"LinkedIn-Version\": \"202210\",\n\t\t\t\t\t\"X-Restli-Protocol-Version\": \"2.0.0\",\n\t\t\t\t\t\"Authorization\": f\"Bearer {BEARER}\",\n\t\t\t\t\t\"Content-Type\": \"application/json\"\n\t\t\t\t}\n\n\t\t\t\tdata = {\n\t\t\t\t\t\"author\": f\"urn:li:person:{URN}\",\n\t\t\t\t\t\"lifecycleState\": \"PUBLISHED\",\n\t\t\t\t\t\"specificContent\": {\n\t\t\t\t\t\t\"com.linkedin.ugc.ShareContent\": {\n\t\t\t\t\t\t\t\"shareCommentary\": {\n\t\t\t\t\t\t\t\t\"text\": f\"New blog post: {title}\\n{text}\\nRead more: {link}\"\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\"shareMediaCategory\": \"NONE\"\n\t\t\t\t\t\t}\n\t\t\t\t\t},\n\t\t\t\t\t\"visibility\": {\n\t\t\t\t\t\t\"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\tresponse = requests.post(url, headers=headers, data=json.dumps(data))\n\n\t\t\texcept:\n\t\t\t\t#print(\"error \" + response.text)\n\t\t\t\tpass\n\n\t\t\t# Mark GUID as seen\n\t\t\t#print(\"OK \"+response.text)\n\t\t\twith open(SEEN_FILE, \"a\") as f:\n\t\t\t\tf.write(f\"{guid}\\n\")\n\t\t\tseen.add(guid)\n\nif __name__ == \"__main__\":\n\tcheck_feed()"
+          },
+          {
+            "type": "p",
+            "text": "Alternatively, you can post a URl with:"
+          },
+          {
+            "type": "code",
+            "text": "\"specificContent\": {\n\t\"com.linkedin.ugc.ShareContent\": {\n\t\t\"shareCommentary\": {\n\t\t\t\"text\": f\"Testing uploading an article via the API\"\n\t\t},\n\t\t\"shareMediaCategory\": \"ARTICLE\",\n\t\t\"media\": [\n\t\t\t{\n\t\t\t\t\"status\": \"READY\",\n\t\t\t\t\"originalUrl\": \"https://example.com/whatever\",\n\t\t\t\t\"title\": {\n\t\t\t\t\t\"text\": \"Blog post title\"\n\t\t\t\t}\n\t\t\t}\n\t\t]\n\t}\n},"
+          },
+          {
+            "type": "h2",
+            "text": "Follow Me On LinkedIn"
+          },
+          {
+            "type": "p",
+            "text": "If you want more executive brain-dripplings excreted into your eye-holes, you can follow me at:"
+          },
+          {
+            "type": "p",
+            "text": "https://www.linkedin.com/in/TerenceEden/"
+          }
+        ],
+        "translations": [
+          "As a world renowned expert, and winner of the most-handsome B2B sales lead (South West England division), I'm always dropping my highly engaging thought-nuggets on LinkedIn so that lesser leaders can learn from my almost-divine wisdom.",
+          "The IndieWeb has the concept of POSSE - Publish on your Own Site, Syndicate Elsewhere - which is a fancy term for shoving your blog's links on any platform which'll have 'em.",
+          "My blog automatically posts to Mastodon, BlueSky, Quibi, MySpace, Threads, and now LinkedIn. Here's how you can do the same. These are light notes to help me remember what I did - you may need to fill in the gaps yourself. No support is provided.",
+          "Developer Account",
+          "You need to create a new LinkedIn app. You'll only be using this for yourself, so you can be a lax as you like with the privacy policy, logo, etc.",
+          "The only OAuth2 scope you need is w_member_social \"Create, modify, and delete posts, comments, and reactions on your behalf\".",
+          "Auth Token",
+          "You then need to generate a Bearer Token - go to https://www.linkedin.com/developers/tools/oauth/token-generator and OAuth your account.",
+          "This will only be valid for 5,184,000 seconds (2 months). So set a calendar reminder to update this every ~50 days. I found that renewing a token works more reliably in a private window.",
+          "Run some Python",
+          "I've cobbled together this script from random snippets I've found online. I consider it too trivial to bother formally licencing, but feel free to treat it as AGPLv3 if that makes you happy.",
+          "I use cron to run this once per day, using uv. It reads the RSS feed, finds new items, posts a snippet to LinkedIn (including a link), and then saves the GUID of the latest post so it doesn't get shared multiple times.",
+          "# /// script\n# dependencies = [\n#   \"requests\",\n#   \"feedparser\",\n#   \"beautifulsoup4\",\n#   \"python-dotenv\"\n# ]\n# ///\n\nimport os\nimport requests\nimport feedparser\nfrom datetime import datetime, timedelta, timezone\nfrom bs4 import BeautifulSoup\nfrom dotenv import load_dotenv\nfrom pathlib import Path\nimport json\n\n# Full path to the script\ncurrent_script = Path(__file__).resolve()\n\n# The directory containing the script\ncurrent_dir = current_script.parent\n\nload_dotenv()\n\nFEED_URL  = \"https://example.com/feed/\"\nSEEN_FILE = f\"{current_dir}/seen_guids.txt\"\nBEARER  = os.getenv(\"BEARER\")\nURN     = os.getenv(\"URN\")\n\ndef check_feed():\n\t# Load seen GUIDs\n\tseen = set()\n\tif os.path.exists(SEEN_FILE):\n\t\twith open(SEEN_FILE, \"r\") as f:\n\t\t\tseen = {line.strip() for line in f}\n\n\t# Fetch feed\n\ttry:\n\t\tresp = requests.get(FEED_URL, timeout=30)\n\t\tfeed = feedparser.parse(resp.content)\n\texcept:\n\t\t#print(\"feed failure\")\n\t\treturn # Exit is feed fails\n\n\t# Only use posts less than two hours old.\n\tlimit = datetime.now(timezone.utc) - timedelta(hours=2)\n\n\tfor entry in feed.entries:\n\t\tguid = entry.get(\"id\", entry.get(\"link\"))\n\t\tif not guid or \"published_parsed\" not in entry:\n\t\t\t#print(\"not guid\")\n\t\t\tcontinue\n\n\t\tpub_date = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc)\n\n\t\tif guid not in seen and pub_date > limit:\n\t\t\t# Strip HTML and prepare content\n\t\t\ttext  = BeautifulSoup(entry.get(\"summary\", \"\"), \"html.parser\").get_text(separator=\" \", strip=True)\n\t\t\ttitle = BeautifulSoup(entry.get(\"title\",   \"\"), \"html.parser\").get_text(separator=\" \", strip=True)\n\t\t\tlink  = entry.get(\"link\", \"\")\n\t\t\t#print( \"sending \" + text)\n\t\t\t# POST\n\t\t\ttry:\n\t\t\t\turl = \"https://api.linkedin.com/v2/ugcPosts\"\n\n\t\t\t\theaders = {\n\t\t\t\t\t\"LinkedIn-Version\": \"202210\",\n\t\t\t\t\t\"X-Restli-Protocol-Version\": \"2.0.0\",\n\t\t\t\t\t\"Authorization\": f\"Bearer {BEARER}\",\n\t\t\t\t\t\"Content-Type\": \"application/json\"\n\t\t\t\t}\n\n\t\t\t\tdata = {\n\t\t\t\t\t\"author\": f\"urn:li:person:{URN}\",\n\t\t\t\t\t\"lifecycleState\": \"PUBLISHED\",\n\t\t\t\t\t\"specificContent\": {\n\t\t\t\t\t\t\"com.linkedin.ugc.ShareContent\": {\n\t\t\t\t\t\t\t\"shareCommentary\": {\n\t\t\t\t\t\t\t\t\"text\": f\"New blog post: {title}\\n{text}\\nRead more: {link}\"\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\"shareMediaCategory\": \"NONE\"\n\t\t\t\t\t\t}\n\t\t\t\t\t},\n\t\t\t\t\t\"visibility\": {\n\t\t\t\t\t\t\"com.linkedin.ugc.MemberNetworkVisibility\": \"PUBLIC\"\n\t\t\t\t\t}\n\t\t\t\t}\n\n\t\t\t\tresponse = requests.post(url, headers=headers, data=json.dumps(data))\n\n\t\t\texcept:\n\t\t\t\t#print(\"error \" + response.text)\n\t\t\t\tpass\n\n\t\t\t# Mark GUID as seen\n\t\t\t#print(\"OK \"+response.text)\n\t\t\twith open(SEEN_FILE, \"a\") as f:\n\t\t\t\tf.write(f\"{guid}\\n\")\n\t\t\tseen.add(guid)\n\nif __name__ == \"__main__\":\n\tcheck_feed()",
+          "Alternatively, you can post a URl with:",
+          "\"specificContent\": {\n\t\"com.linkedin.ugc.ShareContent\": {\n\t\t\"shareCommentary\": {\n\t\t\t\"text\": f\"Testing uploading an article via the API\"\n\t\t},\n\t\t\"shareMediaCategory\": \"ARTICLE\",\n\t\t\"media\": [\n\t\t\t{\n\t\t\t\t\"status\": \"READY\",\n\t\t\t\t\"originalUrl\": \"https://example.com/whatever\",\n\t\t\t\t\"title\": {\n\t\t\t\t\t\"text\": \"Blog post title\"\n\t\t\t\t}\n\t\t\t}\n\t\t]\n\t}\n},",
+          "Follow Me On LinkedIn",
+          "If you want more executive brain-dripplings excreted into your eye-holes, you can follow me at:",
+          "https://www.linkedin.com/in/TerenceEden/"
+        ]
+      }
+    },
+    {
+      "slug": "69ba45fb06ba4faf",
+      "title": "Bound a function, bound its series coefficients",
+      "titleZh": "Bound a function, bound its series coefficients",
+      "link": "https://www.johndcook.com/blog/2026/12/13/krzyz/",
+      "sourceName": "johndcook.com",
+      "sourceUrl": "https://johndcook.com",
+      "pubDate": "2026-12-14T01:32:00.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "Bound a function, bound its series coefficients",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "John",
+        "siteName": "John D. Cook | Applied Mathematics Consulting",
+        "partial": true,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Let D = {z : |z| < 1} be the open unit disk. Suppose a function f is holomorphic in D and"
+          },
+          {
+            "type": "p",
+            "text": "| f(z) | ≤ 1"
+          },
+          {
+            "type": "p",
+            "text": "for all z ∈ D. Then it is easy to show that for n ≥ 1, every coefficient an in the Taylor series for f satisfies"
+          },
+          {
+            "type": "p",
+            "text": "| an | ≤ 1."
+          },
+          {
+            "type": "p",
+            "text": "Krzyż’s conjecture, proposed in 1968, asserts that if f(z) ≠ 0 for any z ∈ D then the bound can be improved to"
+          },
+          {
+            "type": "p",
+            "text": "| an | ≤ 2/e."
+          },
+          {
+            "type": "p",
+            "text": "A proof of Krzyż’s conjecture was posted today on Hexagon. For each n, equality holds if and only if"
+          },
+          {
+            "type": "p",
+            "text": "f(z) = exp( −(1 + zn)/(1 − zn) )"
+          },
+          {
+            "type": "p",
+            "text": "or some rotation of the above, i.e. you can multiply z or f by some constant with absolute value 1."
+          },
+          {
+            "type": "p",
+            "text": "See this related post on Bieberbach’s conjecture (now de Branges’ theorem)."
+          }
+        ],
+        "translations": []
+      }
+    },
+    {
+      "slug": "0e2daaa921254c67",
+      "title": "Absorbing Friction For Others",
+      "titleZh": "Absorbing Friction For Others",
+      "link": "https://blog.jim-nielsen.com/2026/absorbing-friction/",
+      "sourceName": "blog.jim-nielsen.com",
+      "sourceUrl": "https://blog.jim-nielsen.com",
+      "pubDate": "2026-12-13T19:00:00.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "Absorbing Friction For Others",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "Jim Nielsen",
+        "siteName": "Jim Nielsen’s Blog",
+        "partial": true,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "The idea I was trying to get at in my post “Sanding UI” was that building interfaces is akin to sanding wood:"
+          },
+          {
+            "type": "li",
+            "text": "Run your hands all over the wood."
+          },
+          {
+            "type": "li",
+            "text": "Get slivers."
+          },
+          {
+            "type": "li",
+            "text": "Sand those spots."
+          },
+          {
+            "type": "li",
+            "text": "Repeat."
+          },
+          {
+            "type": "p",
+            "text": "In a sense, that’s the role of a designer: absorb unnecessary points of friction so users don’t have to."
+          },
+          {
+            "type": "p",
+            "text": "In that post, I used the example of a radio control, its label, and the dead zone of interactivity between them when not built quite right. It was a real interface I built and shipped, yet I doubt anyone used those controls and thought, “Wow, there wasn’t a dead zone between the radio button and its label! Great design!”"
+          },
+          {
+            "type": "p",
+            "text": "They just used it, it worked, and they moved on with their life. That’s the rub with a lot of design work: a successful outcome is that nobody notices your work (often because it’s “obvious”)."
+          },
+          {
+            "type": "p",
+            "text": "What people will notice, however, is the absence of a designer’s hand; when friction becomes noticeable, palpable, experienceable."
+          },
+          {
+            "type": "p",
+            "text": "This is why good design is difficult to quantify and reward. It’s much easier to measure and reward the production of software (lines of code shipped, PRs merged, features added) than the friction eliminated in its consumption (confusion avoided, decisions simplified, mistakes never made)."
+          },
+          {
+            "type": "p",
+            "text": "A big part of making good software is basically just asking yourself this question over and over:"
+          },
+          {
+            "type": "p",
+            "text": "How can I make my life a little harder, so other people’s lives can be easier?"
+          },
+          {
+            "type": "p",
+            "text": "The ease with which something can be used is often proportional to the unease someone endured while making it."
+          }
+        ],
+        "translations": []
+      }
+    },
+    {
+      "slug": "4128a592e007d8cf",
+      "title": "Connect electric train track easily with simple tools",
+      "titleZh": "Connect electric train track easily with simple tools",
+      "link": "https://dfarq.homeip.net/connect-electric-train-track-easily-with-simple-tools/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=connect-electric-train-track-easily-with-simple-tools",
+      "sourceName": "dfarq.homeip.net",
+      "sourceUrl": "https://dfarq.homeip.net",
+      "pubDate": "2026-12-13T12:00:24.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "Connect electric train track easily with simple tools",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "Dave Farquhar",
+        "siteName": "The Silicon Underground",
+        "partial": false,
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Connecting Lionel tubular track, traditional American Flyer track, and similar competitors like Marx and Menards, can be harder than it needs to be. For a while there was a tool called the T Tracker that helped you to assemble track and get a nice, tight connection, but it cost $120, and doesn’t seem to be available anymore. Here’s how to get similar results with a hammer and a block of wood."
+          },
+          {
+            "type": "p",
+            "text": "No, a hammer and a $2 block of wood isn’t going to be as elegant as a machine tool that costs $120, but most of us would rather spend that money on something we will use more than once. I would be surprised if you don’t already have a hammer. And I don’t think I need to tell you that you need one if you don’t have one. You probably have a block of wood too. Hardwood like oak or maple will work better than ordinary whitewood 2×4, but you’re more likely to have a scrap of 2×4. Hardwood will hold up better to the pressure of hammering against a piece of track. But since you’ll probably only use it once, if whitewood is what you have, you might as well use it."
+          },
+          {
+            "type": "h2",
+            "text": "Cutting your block of wood"
+          },
+          {
+            "type": "p",
+            "text": "Cut your block of wood to a thickness so that it just barely touches the track pins. Place a piece of track down on your table, then set the block of wood down next to the pins, and mark the height with a pencil. Then cut your block to the height of the pencil mark, leaving the mark. About 4mm is correct for O27 track. 8mm is better for O31, Standard Gauge, or American Flyer S gauge track. Cutting 4 or 8 mm off the end of a 2×4 isn’t a bad way to go."
+          },
+          {
+            "type": "p",
+            "text": "You can absolutely do this with a miter saw. But you can also do this with a miter box and a hand saw. The miter box and hand saw is safer, albeit slower."
+          },
+          {
+            "type": "h2",
+            "text": "Attaching track with a block of wood and hammer"
+          },
+          {
+            "type": "p",
+            "text": "To use it, lay down your first piece of track, and fasten it down securely with screws. When connecting straights to straights, you can probably get by with just two screws, but one attaching curves, you probably need more like four screws to anchor it well. As you make your way around your table, you can absolutely go back around and remove some of the excess screws along the way."
+          },
+          {
+            "type": "p",
+            "text": "When you go to join your track, line the openings up with the pins in the existing track, push the pieces together by hand to get it started, then position the block of wood against the end, and use the hammer to tap the block of wood. You will usually find it only takes a few taps to draw the two pieces of track together tightly."
+          },
+          {
+            "type": "p",
+            "text": "If you have trouble tapping against 4mm of height, cut the smaller block of wood flush with the length of the pins, then place a larger block of wood against the end and tap on that, tapping as low as you can."
+          },
+          {
+            "type": "p",
+            "text": "Secure the track section with some screws to hold it tight, then move on to the next one."
+          },
+          {
+            "type": "p",
+            "text": "You will find that drawing the track together tightly rather than winging it by hand gives you a better electrical connection and reduces the need for feeder wires. Some people like to solder track connections anyway, but this trick reduces the need for that."
+          },
+          {
+            "type": "p",
+            "text": "Here are some more tips for improving conductivity."
+          },
+          {
+            "type": "p",
+            "text": "David Farquhar is a computer security professional, entrepreneur, and author. He has written professionally about computers since 1991, so he was writing about retro computers when they were still new. He has been working in IT professionally since 1994 and has specialized in vulnerability management since 2013. He holds Security+ and CISSP certifications. Today he blogs five times a week, mostly about retro computers and retro gaming covering the time period from 1975 to 2000."
+          }
+        ],
+        "translations": [
+          "Connecting Lionel tubular track, traditional American Flyer track, and similar competitors like Marx and Menards, can be harder than it needs to be. For a while there was a tool called the T Tracker that helped you to assemble track and get a nice, tight connection, but it cost $120, and doesn’t seem to be available anymore. Here’s how to get similar results with a hammer and a block of wood.",
+          "No, a hammer and a $2 block of wood isn’t going to be as elegant as a machine tool that costs $120, but most of us would rather spend that money on something we will use more than once. I would be surprised if you don’t already have a hammer. And I don’t think I need to tell you that you need one if you don’t have one. You probably have a block of wood too. Hardwood like oak or maple will work better than ordinary whitewood 2×4, but you’re more likely to have a scrap of 2×4. Hardwood will hold up better to the pressure of hammering against a piece of track. But since you’ll probably only use it once, if whitewood is what you have, you might as well use it.",
+          "Cutting your block of wood",
+          "Cut your block of wood to a thickness so that it just barely touches the track pins. Place a piece of track down on your table, then set the block of wood down next to the pins, and mark the height with a pencil. Then cut your block to the height of the pencil mark, leaving the mark. About 4mm is correct for O27 track. 8mm is better for O31, Standard Gauge, or American Flyer S gauge track. Cutting 4 or 8 mm off the end of a 2×4 isn’t a bad way to go.",
+          "You can absolutely do this with a miter saw. But you can also do this with a miter box and a hand saw. The miter box and hand saw is safer, albeit slower.",
+          "Attaching track with a block of wood and hammer",
+          "To use it, lay down your first piece of track, and fasten it down securely with screws. When connecting straights to straights, you can probably get by with just two screws, but one attaching curves, you probably need more like four screws to anchor it well. As you make your way around your table, you can absolutely go back around and remove some of the excess screws along the way.",
+          "When you go to join your track, line the openings up with the pins in the existing track, push the pieces together by hand to get it started, then position the block of wood against the end, and use the hammer to tap the block of wood. You will usually find it only takes a few taps to draw the two pieces of track together tightly.",
+          "If you have trouble tapping against 4mm of height, cut the smaller block of wood flush with the length of the pins, then place a larger block of wood against the end and tap on that, tapping as low as you can.",
+          "Secure the track section with some screws to hold it tight, then move on to the next one.",
+          "You will find that drawing the track together tightly rather than winging it by hand gives you a better electrical connection and reduces the need for feeder wires. Some people like to solder track connections anyway, but this trick reduces the need for that.",
+          "Here are some more tips for improving conductivity.",
+          "David Farquhar is a computer security professional, entrepreneur, and author. He has written professionally about computers since 1991, so he was writing about retro computers when they were still new. He has been working in IT professionally since 1994 and has specialized in vulnerability management since 2013. He holds Security+ and CISSP certifications. Today he blogs five times a week, mostly about retro computers and retro gaming covering the time period from 1975 to 2000."
+        ]
+      }
+    },
+    {
+      "slug": "01f05f3dd467d081",
+      "title": "A Brief History of Modern AI Systems",
+      "titleZh": "A Brief History of Modern AI Systems",
+      "link": "https://www.abortretry.fail/p/a-brief-history-of-modern-ai-systems",
+      "sourceName": "abortretry.fail",
+      "sourceUrl": "https://abortretry.fail",
+      "pubDate": "2026-12-14T03:24:44.000Z",
+      "category": "other",
+      "keywords": [],
+      "score": {
+        "relevance": 5,
+        "quality": 5,
+        "timeliness": 5,
+        "total": 15
+      },
+      "summary": "A Brief History of Modern AI Systems",
+      "summaryEn": "",
+      "reason": "",
+      "fullTextStatus": "ok",
+      "fullText": {
+        "byline": "Bradford Morgan White",
+        "siteName": "Abort Retry Fail",
+        "partial": true,
+        "blocks": [
+          {
+            "type": "h3",
+            "text": "Frank Rosenblatt and the Perceptron"
+          },
+          {
+            "type": "p",
+            "text": "Dec 14, 2026"
+          },
+          {
+            "type": "p",
+            "text": "∙"
+          },
+          {
+            "type": "p",
+            "text": "Paid"
+          }
+        ],
+        "translations": []
+      }
+    }
+  ]
+}
